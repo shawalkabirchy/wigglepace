@@ -1,11 +1,11 @@
 # Now
 
 - Kind: phone app (Expo, Android first)
-- Phase: 1 Brainstorm + PRD (approved 2026-12-28)
-- Last done: Phase 1 Brainstorm + PRD (2026-12-28)
-- Next: Demand test (or Marketing plan)
+- Phase: Demand test (running until 2027-01-11)
+- Last done: Demand test setup (2026-12-28)
+- Next: Marketing plan
 - Recommended effort: medium
 - Last effort recommended: xhigh
 - Waiting for: go
 - Uncommitted: none
-- Notes: Real name is WigglePace (folder stays replanam). Trademarks (tmsearch.uspto.gov, euipo.europa.eu) are yours to check before launch.
+- Notes: Demand test running until 2027-01-11 (5 talks + waitlist page). Real name is WigglePace (folder stays replanam). Trademarks still yours to check.
