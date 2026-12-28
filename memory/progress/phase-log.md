@@ -4,3 +4,6 @@
 - 2026-12-28 · Phase 1 Brainstorm + PRD: docs/01-prd.md drafted for WigglePace (Kids' School-Run Routine Timer, 10 core + 5 required V1 features, $7.99/mo or $49.99/yr); docs/00-idea-analysis.md synced.
 - 2026-12-28 · Demand test started (until 2027-01-11): 5 parent talks + waitlist page (demand-test/index.html, docs/demand-test.md, marketing/00-demand-test/).
 - 2026-12-28 · Marketing plan drafted: docs/marketing-plan.md (Play ASO, parenting/ADHD communities, site/ articles → $381/mo Year-1 Android via reach.mjs), docs/first-ten.md, marketing/outreach.md.
+- 2026-12-28 · Marketing plan approved and committed (`1524b33`).
+- 2026-12-28 · Phase 2 Tech spec drafted: docs/02-tech-spec.md (Expo SDK 58, Supabase Cloud wigglepace-dev/prod, RevenueCat/Play Billing, Resend, zero third-party tracking SDKs; 20/20 replan spike 0.17 ms; user-cost HEALTHY).
+- 2026-12-28 · Phase 2 Tech spec approved and committed (user chose Sentry with sendDefaultPii: false + IP masking + beforeSend scrubber; account setup deferred to later).
