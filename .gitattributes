@@ -1,0 +1,6 @@
+# makewebapp parallel lanes: how memory files merge (references/parallel-lanes.md)
+memory/progress/now.md merge=ours
+memory/progress/tasks-*.md merge=union
+memory/progress/phase-log.md merge=union
+memory/context/gotchas.md merge=union
+memory/marketing/posts.md merge=union
