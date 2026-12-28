@@ -219,6 +219,11 @@ ADHD awareness and visual-planner adoption peaked in 2024–2026 (Tiimo won Appl
 - **Why it is stronger:** `morning routine timer for kids` is Google's #1 autocomplete suggestion for this category, and two 2026 Android newcomers ([LittleWins](https://play.google.com/store/apps/details?id=com.ansu.littlewins), [Kids Timer](https://play.google.com/store/apps/details?id=dev.bird.kidtimer)) reached **10K+** and **5K+** installs organically within 6–8 months—50x to 100x the downloads of 2026 adult morning timers.
 - **What you give up:** Strict compliance with **Google Play's Families Policy** (no behavioral ads, tighter SDK and privacy rules, extra review scrutiny), lower revenue per buyer than adult SaaS, and it remains a consumer B2C app tagged Weak fit.
 
+### Phase 1 update (2026-12-28)
+- **Settled real name:** **WigglePace** (`wigglepace.com` and `wigglepace.app` free; `LOOKS CLEAR` on Google Play, Apple App Store, and web search; project folder stays `replanam`; trademarks still yours to check at `tmsearch.uspto.gov` and `euipo.europa.eu`).
+- **Live Phase 1 kids' rival check:** **Happy Kids Timer** (1M+ Play, $2.99 one-time), **LittleWins** (10K+ Play, $7.99 one-time), **Kids Timer** (5K+ Play, $4.99 one-time), and **Joon** (6.5K iOS ratings, $12.99/mo or $89.99/yr). None of the three Android visual timers plans backward from a hard door/bed time or auto-replans when a child stalls—opening the **Bonus-Time Bank + Calm Auto-Replan** hook.
+- **Settled buyer, pricing & Year-1 goal:** Parents of ADHD/time-blind kids (ages 5–10) on Android, shared-screen Morning/Afternoon/Bedtime routines, **$7.99/mo or $49.99/yr family plan** (3 free auto-replan mornings → 7-day trial on annual), targeting **$300–$400/mo on Android in Year 1** (`reach.mjs --phone`: 102 payers = **$362/mo** at 250 installs/wk) as a stepping stone to **$1,000/mo** when iPhone launches in V2.
+
 ## Sources
 
 **App Store & Google Play listings**
