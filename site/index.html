@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WigglePace — Calm Morning Routine Timer for Kids</title>
+  <meta name="description" content="Android-first visual routine timer with Bonus-Time auto-replanning for ADHD and time-blind kids ages 5–10." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --ink: #1b2422;
+      --muted: #4b5c58;
+      --accent: #1b6e68;
+      --accent-ink: #ffffff;
+      --border: #dfd6c5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141a18;
+        --surface: #1e2724;
+        --ink: #f3efe6;
+        --muted: #b8c4c0;
+        --accent: #5cb8b1;
+        --accent-ink: #101614;
+        --border: #2f3c38;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
+    p { color: var(--muted); margin: 0 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-top: 24px;
+    }
+    ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    a { color: var(--accent); }
+    footer { margin-top: 40px; font-size: 0.9rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>WigglePace</h1>
+    <p>Calm, Android-first visual routine timer with Bonus-Time auto-replanning for parents of ADHD and time-blind kids ages 5–10.</p>
+
+    <section class="card" aria-labelledby="pages-heading">
+      <h2 id="pages-heading" style="margin-top:0;font-size:1.25rem;">Public pages (launching with V1)</h2>
+      <ul>
+        <li><a href="#privacy">Privacy Policy</a> (Google Play Families Policy compliant — prepared before store submission)</li>
+        <li><a href="#terms">Terms of Service</a> (prepared before store submission)</li>
+        <li><a href="#delete-account">Account Deletion</a> (web deletion request wired to the Supabase Edge Function)</li>
+        <li>Support: <a href="mailto:hello@wigglepace.app">hello@wigglepace.app</a></li>
+      </ul>
+    </section>
+
+    <section class="card" id="privacy">
+      <h2 style="margin-top:0;font-size:1.1rem;">Privacy &amp; Support</h2>
+      <p style="margin-bottom:0;">Zero ads and zero behavioral tracking. Child profiles store a first name or nickname and a built-in icon only. Questions or early deletion requests: <a href="mailto:hello@wigglepace.app">hello@wigglepace.app</a>.</p>
+    </section>
+
+    <section class="card" id="terms">
+      <h2 style="margin-top:0;font-size:1.1rem;">Terms</h2>
+      <p style="margin-bottom:0;">Full Terms of Service will be published here before Google Play Production launch.</p>
+    </section>
+
+    <section class="card" id="delete-account">
+      <h2 style="margin-top:0;font-size:1.1rem;">Delete Account &amp; Cloud Data</h2>
+      <p style="margin-bottom:0;">When cloud backup launches, parents will be able to verify their email and permanently delete their account and synced data directly on this page, without installing the app.</p>
+    </section>
+
+    <footer>WigglePace · Android first via Google Play</footer>
+  </main>
+</body>
+</html>

@@ -7,3 +7,5 @@
 - 2026-12-28 · Marketing plan approved and committed (`1524b33`).
 - 2026-12-28 · Phase 2 Tech spec drafted: docs/02-tech-spec.md (Expo SDK 58, Supabase Cloud wigglepace-dev/prod, RevenueCat/Play Billing, Resend, zero third-party tracking SDKs; 20/20 replan spike 0.17 ms; user-cost HEALTHY).
 - 2026-12-28 · Phase 2 Tech spec approved and committed (user chose Sentry with sendDefaultPii: false + IP masking + beforeSend scrubber; account setup deferred to later).
+- 2026-12-28 · Phase 3 Architecture + skeleton drafted: docs/03-architecture.md + Expo SDK 58 (58.1.5) skeleton, core layer, 9 feature module slots, ESLint barrel borders, Sentry/billing `.web.ts` stubs, `site/index.html`, `supabase/functions/health`, CI, Jest & Playwright/axe harness.
+- 2026-12-28 · Phase 3 Architecture + skeleton approved and committed (before renaming folder from `replanam` to `wigglepace`).
