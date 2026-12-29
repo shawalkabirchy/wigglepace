@@ -1,10 +1,10 @@
 # Now
 
 - Kind: phone app (Expo, Android first)
-- Phase: 4 Design system (approved 2026-12-30)
-- Last done: Phase 4 Design system — Sunny Storybook Stage (approved 2026-12-30)
-- Next: Phase 5: Database + security
-- Recommended effort: xhigh
+- Phase: 5 Database + security (approved 2026-12-30)
+- Last done: Phase 5 Database + security (approved 2026-12-30)
+- Next: Phase 6: Build plan
+- Recommended effort: high
 - Last effort recommended: xhigh
 - Waiting for: none
 - Uncommitted: none
