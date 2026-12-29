@@ -1,76 +1,104 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { FREE_LIMITS, getDefaultEntitlement } from '@/core/entitlements';
-import { getPalette, MIN_TOUCH_TARGET_DP, radii, spacing } from '@/theme';
+import {
+  WiggleBadge,
+  WiggleButton,
+  WiggleCard,
+  WiggleIllustration,
+  useTheme,
+} from '@/theme';
 
 export default function HomeScreen() {
-  const colorScheme = useColorScheme();
-  const palette = getPalette(colorScheme);
+  const theme = useTheme();
+  const c = theme.colors;
+  const router = useRouter();
   const entitlement = getDefaultEntitlement();
   const [checkedStatus, setCheckedStatus] = useState(false);
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: c.background }]}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.hero}>
+        <View
+          style={[
+            styles.heroCard,
+            {
+              backgroundColor: c.glow,
+              borderColor: c.glowBorder,
+              borderRadius: theme.radii.lg,
+            },
+          ]}
+        >
+          <View style={styles.brandRow}>
+            <WiggleIllustration name="starBurst" size={44} />
+            <WiggleBadge label="Sunny Storybook Stage" tone="warning" theme={theme} />
+          </View>
           <Text
             accessibilityRole="header"
-            style={[styles.title, { color: palette.ink }]}
+            style={[theme.typography.title, { color: c.ink, fontSize: 32, lineHeight: 38 }]}
           >
             WigglePace
           </Text>
-          <Text style={[styles.subtitle, { color: palette.mutedInk }]}>
-            Calm, offline-first morning routine timer for kids ages 5–10.
+          <Text style={[theme.typography.body, { color: c.mutedInk }]}>
+            Playful, calm morning routine timer for kids ages 5–10.
           </Text>
         </View>
 
-        <View
-          style={[
-            styles.card,
-            { backgroundColor: palette.surface, borderColor: palette.border },
-          ]}
-        >
-          <Text style={[styles.cardLabel, { color: palette.mutedInk }]}>
-            Current tier
-          </Text>
-          <Text style={[styles.cardValue, { color: palette.teal }]}>
+        <WiggleCard theme={theme}>
+          <Text style={[theme.typography.label, { color: c.mutedInk }]}>Current tier</Text>
+          <Text style={[theme.typography.heading, { color: c.brand }]}>
             {entitlement.tier === 'free' ? 'Free plan' : 'Family Pro'}
           </Text>
-          <Text style={[styles.cardBody, { color: palette.mutedInk }]}>
+          <Text style={[theme.typography.body, { color: c.mutedInk, fontSize: 15, lineHeight: 22 }]}>
             {`Includes ${FREE_LIMITS.maxFreeAutoReplanRuns} free auto-replan mornings, ${FREE_LIMITS.maxChildren} child profile, and ${FREE_LIMITS.maxRoutines} routine slot.`}
           </Text>
-        </View>
+        </WiggleCard>
 
-        <View
-          style={[
-            styles.card,
-            { backgroundColor: palette.surface, borderColor: palette.border },
-          ]}
-        >
-          <Text style={[styles.cardLabel, { color: palette.mutedInk }]}>
-            Skeleton status
+        <WiggleCard theme={theme}>
+          <Text style={[theme.typography.label, { color: c.mutedInk }]}>Design system previews</Text>
+          <Text style={[theme.typography.body, { color: c.ink, fontSize: 15, lineHeight: 22 }]}>
+            Explore the new playful &amp; cozy look, 10-block Bonus Bank, and illustrated icons.
           </Text>
-          <Text style={[styles.cardBody, { color: palette.ink }]}>
-            Core layer and module slots are wired. Routine editor, Bonus-Time auto-replan engine, and kid visual runner arrive in Phase 7.
+          <View style={styles.previewButtons}>
+            <WiggleButton
+              label="Open main runner preview"
+              icon="shoe"
+              onPress={() => router.push('/preview/main')}
+              theme={theme}
+            />
+            <WiggleButton
+              label="Open offer paywall preview"
+              variant="secondary"
+              icon="sparkles"
+              onPress={() => router.push('/preview/offer')}
+              theme={theme}
+            />
+            <WiggleButton
+              label="Open base components"
+              variant="ghost"
+              icon="arrowRight"
+              onPress={() => router.push('/preview/components')}
+              theme={theme}
+            />
+          </View>
+        </WiggleCard>
+
+        <WiggleCard theme={theme}>
+          <Text style={[theme.typography.label, { color: c.mutedInk }]}>Skeleton status</Text>
+          <Text style={[theme.typography.body, { color: c.ink, fontSize: 15, lineHeight: 22 }]}>
+            Core layer, cozy design tokens, and module slots are wired. Routine editor, auto-replan engine, and kid visual runner arrive in Phase 7.
           </Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Check local readiness"
+          <WiggleButton
+            label={checkedStatus ? 'Ready offline' : 'Check local readiness'}
+            icon={checkedStatus ? 'check' : undefined}
+            variant="secondary"
             onPress={() => setCheckedStatus(true)}
-            style={({ pressed }) => [
-              styles.button,
-              {
-                backgroundColor: palette.teal,
-                opacity: pressed ? 0.85 : 1,
-              },
-            ]}
-          >
-            <Text style={[styles.buttonText, { color: palette.tealInk }]}>
-              {checkedStatus ? 'Ready offline' : 'Check local readiness'}
-            </Text>
-          </Pressable>
-        </View>
+            accessibilityLabel="Check local readiness"
+            theme={theme}
+          />
+        </WiggleCard>
       </ScrollView>
     </SafeAreaView>
   );
@@ -81,56 +109,26 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scroll: {
-    padding: spacing.lg,
-    gap: spacing.md,
-    maxWidth: 640,
+    padding: 18,
+    gap: 14,
+    maxWidth: 480,
     width: '100%',
     alignSelf: 'center',
   },
-  hero: {
-    gap: spacing.sm,
-    paddingVertical: spacing.sm,
+  heroCard: {
+    borderWidth: 2,
+    borderBottomWidth: 4,
+    padding: 20,
+    gap: 8,
   },
-  title: {
-    fontSize: 32,
-    fontWeight: '700',
-    lineHeight: 38,
-  },
-  subtitle: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  card: {
-    borderWidth: 1,
-    borderRadius: radii.lg,
-    padding: spacing.lg,
-    gap: spacing.sm,
-  },
-  cardLabel: {
-    fontSize: 13,
-    fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-  },
-  cardValue: {
-    fontSize: 22,
-    fontWeight: '700',
-  },
-  cardBody: {
-    fontSize: 15,
-    lineHeight: 22,
-  },
-  button: {
-    minHeight: MIN_TOUCH_TARGET_DP,
-    borderRadius: radii.md,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    justifyContent: 'center',
+  brandRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: spacing.sm,
+    gap: 10,
+    marginBottom: 2,
   },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: '600',
+  previewButtons: {
+    gap: 10,
+    marginTop: 4,
   },
 });

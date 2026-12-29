@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="WigglePace app icon">
+  <rect width="512" height="512" rx="112" fill="#FFF9F0"/>
+  <circle cx="256" cy="256" r="186" fill="#FFEFD6"/>
+  <circle cx="256" cy="256" r="158" fill="#E3F5F0"/>
+  <circle cx="256" cy="256" r="126" fill="none" stroke="#C8ECE2" stroke-width="32"/>
+  <circle cx="256" cy="256" r="126" fill="none" stroke="#0F7D6E" stroke-width="32" stroke-linecap="round"
+    stroke-dasharray="791.7" stroke-dashoffset="240" transform="rotate(-90 256 256)"/>
+  <path d="M256 174l22.8 48.8 53.6 6.6-39.5 37 10.2 53-47.1-26-47.1 26 10.2-53-39.5-37 53.6-6.6z"
+    fill="#F59E0B" stroke="#1E2540" stroke-width="12" stroke-linejoin="round"/>
+</svg>

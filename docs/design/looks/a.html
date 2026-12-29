@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WigglePace · Look A: Cozy Sunbeam Journey</title>
+  <style>
+    :root {
+      --sky: #E2F1FF;
+      --sky-deep: #1D66D0;
+      --sky-lip: #144B9E;
+      --cream: #FFFBF2;
+      --card: #FFFFFF;
+      --border: #E8DFCE;
+      --ink: #1E2540;
+      --muted: #4A5470;
+      --gold-bg: #FFF4D6;
+      --gold-border: #F5C96B;
+      --gold-text: #8A4700;
+      --gold-fill: #F59E0B;
+      --mint-bg: #E3F7EC;
+      --mint-text: #156E40;
+      --coral: #C84E37;
+      --lavender: #5B52D6;
+      --font: "Nunito", "Quicksand", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: #E8EEF6;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .phone {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 44px rgba(30, 37, 64, 0.14);
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+    }
+    button:focus-visible {
+      outline: 3px solid var(--sky-deep);
+      outline-offset: 2px;
+    }
+    /* Curved sunlit sky header (Finch / Headspace warmth) */
+    .sky-header {
+      background: var(--sky);
+      padding: 14px 16px 18px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-bottom: 2px solid #CBE3FA;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bus-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 2px solid #CBE3FA;
+      border-radius: 16px;
+      padding: 6px 11px 6px 8px;
+      box-shadow: 0 2px 0 #CBE3FA;
+    }
+    .bus-copy {
+      line-height: 1.15;
+    }
+    .bus-copy strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .bus-copy span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .parent-btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 12px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px solid #CBE3FA;
+      box-shadow: 0 2px 0 #CBE3FA;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .kid-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+    }
+    .kid-pill {
+      min-height: 48px;
+      padding: 6px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .kid-pill[aria-pressed="true"] {
+      background: #FFFFFF;
+      border-color: var(--sky-deep);
+      box-shadow: 0 3px 0 #CBE3FA;
+    }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .avatar.maya { background: var(--coral); }
+    .avatar.chris { background: var(--lavender); }
+    .kid-text {
+      min-width: 0;
+      line-height: 1.15;
+    }
+    .kid-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kid-text small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* Body content */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px 20px;
+      gap: 13px;
+    }
+    /* 4-node horizontal Stepping-Stone Trail */
+    .trail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      align-items: start;
+      position: relative;
+      padding: 2px 2px 0;
+    }
+    .trail::before {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: 12%;
+      right: 12%;
+      height: 4px;
+      border-radius: 999px;
+      background: #E8DFCE;
+      z-index: 0;
+    }
+    .stone {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 0 rgba(30, 37, 64, 0.12);
+    }
+    .dot.done { background: var(--mint-text); color: #FFFFFF; }
+    .dot.now { background: var(--sky-deep); color: #FFFFFF; box-shadow: 0 0 0 4px #CFE4FF; }
+    .dot.next { background: #FFFFFF; border-color: #D5C9B3; color: var(--muted); }
+    .dot.bonus { background: var(--gold-fill); color: #1E2540; }
+    .stone-label {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .stone-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stone.win .stone-sub { color: var(--mint-text); }
+    /* Cozy rounded hero card */
+    .hero {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-bottom-width: 5px;
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .now-badge {
+      background: var(--sky);
+      color: var(--sky-lip);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .dial {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: grid;
+      place-items: center;
+    }
+    .dial > svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+    .dial-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .dial-time {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .dial-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    /* Golden Cartoon Ticket card */
+    .ticket {
+      background: var(--gold-bg);
+      border: 2px solid var(--gold-border);
+      border-bottom-width: 4px;
+      border-radius: 22px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ticket-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ticket-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold-text);
+    }
+    .ticket-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--gold-text);
+    }
+    .meter {
+      height: 12px;
+      border-radius: 999px;
+      background: #F6DF9F;
+      overflow: hidden;
+    }
+    .meter-fill {
+      width: 60%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--gold-fill);
+    }
+    .ticket-msg {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.32;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .next-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .next-chip strong { color: var(--ink); }
+    .cta-wrap {
+      margin-top: auto;
+      padding-top: 2px;
+    }
+    .done-btn {
+      width: 100%;
+      min-height: 60px;
+      border-radius: 20px;
+      background: var(--sky-deep);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 5px 0 var(--sky-lip);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      body { padding: 24px 0; }
+      .phone {
+        min-height: 844px;
+        border-radius: 32px;
+        border: 2px solid #D5DEE9;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" aria-label="WigglePace Cozy Sunbeam Journey">
+    <header class="sky-header">
+      <div class="top-row">
+        <div class="bus-chip">
+          <svg width="28" height="24" viewBox="0 0 32 26" aria-hidden="true">
+            <rect x="2" y="4" width="28" height="17" rx="5" fill="#FBBF24" stroke="#1E2540" stroke-width="2"/>
+            <rect x="5" y="7" width="7" height="6" rx="1.5" fill="#DBEAFE" stroke="#1E2540" stroke-width="1.4"/>
+            <rect x="14" y="7" width="7" height="6" rx="1.5" fill="#DBEAFE" stroke="#1E2540" stroke-width="1.4"/>
+            <rect x="23" y="7" width="4" height="6" rx="1.2" fill="#DBEAFE" stroke="#1E2540" stroke-width="1.4"/>
+            <circle cx="9" cy="21" r="3.4" fill="#1E2540"/>
+            <circle cx="9" cy="21" r="1.2" fill="#FFFFFF"/>
+            <circle cx="23" cy="21" r="3.4" fill="#1E2540"/>
+            <circle cx="23" cy="21" r="1.2" fill="#FFFFFF"/>
+          </svg>
+          <div class="bus-copy">
+            <strong>Tue · Bus 7:50 AM</strong>
+            <span>22m left to go</span>
+          </div>
+        </div>
+        <button type="button" class="parent-btn" aria-label="Parent controls (math gate)">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="3" fill="#FBBF24" stroke="#1E2540" stroke-width="2"/>
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1E2540" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          Parent
+        </button>
+      </div>
+
+      <nav class="kid-row" aria-label="Switch child">
+        <button type="button" class="kid-pill" aria-pressed="true">
+          <span class="avatar maya" aria-hidden="true">M</span>
+          <span class="kid-text">
+            <strong>Maya</strong>
+            <small>6m bonus</small>
+          </span>
+        </button>
+        <button type="button" class="kid-pill" aria-pressed="false">
+          <span class="avatar chris" aria-hidden="true">C</span>
+          <span class="kid-text">
+            <strong>Christopher-James</strong>
+            <small>12m bonus · 2m ahead</small>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="content">
+      <section class="trail" aria-label="Morning progress trail">
+        <div class="stone win">
+          <div class="dot done" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>
+          </div>
+          <span class="stone-label">Teeth</span>
+          <span class="stone-sub">+2m</span>
+        </div>
+        <div class="stone">
+          <div class="dot now" aria-hidden="true">2</div>
+          <span class="stone-label">Shoes</span>
+          <span class="stone-sub">Now</span>
+        </div>
+        <div class="stone">
+          <div class="dot next" aria-hidden="true">3</div>
+          <span class="stone-label">Lunch</span>
+          <span class="stone-sub">4m</span>
+        </div>
+        <div class="stone">
+          <div class="dot bonus" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#1E2540"><path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 5.9L12 16.4l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z"/></svg>
+          </div>
+          <span class="stone-label">TV</span>
+          <span class="stone-sub">6m</span>
+        </div>
+      </section>
+
+      <section class="hero" aria-label="Current step">
+        <span class="now-badge">Step 2 · Must-Do</span>
+        <div class="dial" role="img" aria-label="4 minutes left out of 6">
+          <svg width="176" height="176" viewBox="0 0 176 176" aria-hidden="true">
+            <circle cx="88" cy="88" r="76" fill="#F0F7FF" stroke="#D8EBFF" stroke-width="15"/>
+            <circle cx="88" cy="88" r="76" fill="none" stroke="#1D66D0" stroke-width="15" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="160"/>
+          </svg>
+          <div class="dial-inner">
+            <svg width="46" height="34" viewBox="0 0 48 34" aria-hidden="true">
+              <path d="M6 22v-6l8-9 6 6c5 4 11 4 18 4 3 0 5 2 5 5v4H6z" fill="#3B82F6" stroke="#1E2540" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M6 25h37v2.5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V25z" fill="#FFFFFF" stroke="#1E2540" stroke-width="2.2"/>
+              <path d="M18 11l5-3M22 15l5-3" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <div class="dial-time">4 min</div>
+            <div class="dial-sub">of 6 min left</div>
+          </div>
+        </div>
+        <h1>Put on Shoes &amp; Coat</h1>
+      </section>
+
+      <section class="ticket" aria-label="Cartoons Bonus Bank">
+        <div class="ticket-top">
+          <span class="ticket-title">
+            <svg width="24" height="22" viewBox="0 0 28 24" aria-hidden="true">
+              <path d="M10 2l4 4 4-4" fill="none" stroke="#1E2540" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="2" y="6" width="24" height="16" rx="4" fill="#F59E0B" stroke="#1E2540" stroke-width="2"/>
+              <rect x="5" y="9" width="18" height="10" rx="2" fill="#E0F2FE" stroke="#1E2540" stroke-width="1.4"/>
+              <polygon points="12,11.5 17.5,14 12,16.5" fill="#1D66D0"/>
+            </svg>
+            Cartoons Bonus
+          </span>
+          <span class="ticket-val">6 of 10 min</span>
+        </div>
+        <div class="meter" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="10" aria-label="6 of 10 bonus minutes left">
+          <div class="meter-fill"></div>
+        </div>
+        <p class="ticket-msg">Breakfast ran 4m long — finish early to win 4m back!</p>
+      </section>
+
+      <div class="next-chip">
+        <span><strong>Up next:</strong> Pack Lunchbox &amp; Library Book (4m)</span>
+      </div>
+
+      <div class="cta-wrap">
+        <button type="button" class="done-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>
+          All Done!
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -6,6 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { demoState, HIDE_DEV_NOISE } from './demo-auth';
 
 type Checked = {
+  name?: string;
   path: string;
   signedIn?: boolean;
   themes?: Array<'light' | 'dark'>;
@@ -14,11 +15,32 @@ type Checked = {
 
 const PAGES: Checked[] = [
   { path: '/', signedIn: false },
+  { path: '/preview/main', signedIn: false },
+  {
+    name: '/preview/main (parent dialog)',
+    path: '/preview/main',
+    signedIn: false,
+    prepare: async (page) => {
+      await page.getByRole('button', { name: /parent controls/i }).click();
+      await expect(page.getByText(/parents only/i)).toBeVisible();
+    },
+  },
+  { path: '/preview/offer', signedIn: false },
+  {
+    name: '/preview/components (error state)',
+    path: '/preview/components',
+    signedIn: false,
+    prepare: async (page) => {
+      await page.getByRole('button', { name: /show error state/i }).click();
+      await expect(page.getByText(/enter a name between 1 and 15/i)).toBeVisible();
+    },
+  },
 ];
 
 for (const p of PAGES) {
+  const label = p.name ?? p.path;
   for (const theme of p.themes ?? (['light', 'dark'] as const)) {
-    test(`a11y ${p.path} (${theme})`, async ({ browser }) => {
+    test(`a11y ${label} (${theme})`, async ({ browser }) => {
       const context = await browser.newContext({
         viewport: { width: 390, height: 844 },
         colorScheme: theme,
@@ -40,7 +62,7 @@ for (const p of PAGES) {
             .join(' | ')}`,
       );
       await context.close();
-      expect(problems, `accessibility problems on ${p.path} in ${theme} mode`).toEqual([]);
+      expect(problems, `accessibility problems on ${label} in ${theme} mode`).toEqual([]);
     });
   }
 }
